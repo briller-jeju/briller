@@ -295,15 +295,14 @@ button{font-family:inherit}
 .gallery-item:active img{transform:scale(1.02)}
 .gallery-item:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
 .gallery-label{
-  position:absolute;left:8px;bottom:8px;z-index:1;pointer-events:none;
-  display:flex;flex-direction:column;align-items:flex-start;gap:1px;
-  max-width:calc(100% - 16px);padding:5px 10px 6px;border-radius:12px;
+  position:absolute;left:auto;right:10px;bottom:10px;z-index:1;pointer-events:none;
+  display:flex;flex-direction:column;align-items:flex-end;gap:1px;text-align:right;
+  max-width:calc(100% - 20px);padding:5px 10px 6px;border-radius:12px;
   background:rgba(250,247,242,.88);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   border:1px solid rgba(255,253,249,.7);
   box-shadow:0 6px 16px rgba(47,38,34,.10);
 }
-.gallery-label.is-right{left:auto;right:8px}
 .gallery-label-ko{font-family:"Noto Serif KR",serif;font-size:11.5px;font-weight:600;line-height:1.35;letter-spacing:-.02em;color:var(--rose-deep);white-space:nowrap}
 .gallery-label-en{font-family:"Cormorant Garamond",serif;font-size:9px;font-weight:600;line-height:1.1;letter-spacing:.16em;text-transform:uppercase;color:var(--rose)}
 .gallery-zoom{
@@ -929,7 +928,7 @@ button{font-family:inherit}
       <button class="gallery-item" type="button" aria-label="눈썹문신 시술 사진 크게 보기">
         <img src="assets/gallery/g-2.jpg" width="336" height="616" loading="lazy" decoding="async" alt="눈썹 결을 자연스럽게 살린 눈썹문신 시술 결과 측면 사진">
         <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span>
-        <span class="gallery-label is-right"><span class="gallery-label-ko">눈썹문신</span><span class="gallery-label-en">Eyebrow Tattoo</span></span>
+        <span class="gallery-label"><span class="gallery-label-ko">눈썹문신</span><span class="gallery-label-en">Eyebrow Tattoo</span></span>
       </button>
 
       <button class="gallery-item" type="button" aria-label="속눈썹펌 시술 사진 크게 보기">
