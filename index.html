@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-TTNGXL7L"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'GTM-TTNGXL7L');
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF7F2">
@@ -1622,7 +1631,33 @@ button{font-family:inherit}
   }
 
   /* =========================================================
-     9) 실행
+     9) GA4 CTA 클릭 이벤트 (페이지 동작에는 영향 없음)
+     ========================================================= */
+  function initTracking() {
+    document.addEventListener('click', function (e) {
+      try {
+        var t = e.target;
+        var a = t && t.closest ? t.closest('a[href]') : null;
+        if (!a || typeof gtag !== 'function') return;
+        var href = a.getAttribute('href') || '';
+        var name = '';
+        if (href.indexOf('review') !== -1 && href.indexOf('place.naver.com') !== -1) name = 'naver_review_click';
+        else if (href.indexOf('booking.naver.com') !== -1 || href.indexOf('place.naver.com') !== -1) name = 'naver_booking_click';
+        else if (href.indexOf('pf.kakao.com') !== -1) name = 'kakao_channel_click';
+        else if (href.indexOf('map.naver.com') !== -1 || href.indexOf('map.kakao.com') !== -1) name = 'map_click';
+        else if (href.indexOf('instagram.com') !== -1) name = 'instagram_click';
+        else if (href.indexOf('tel:') === 0) name = 'tel_click';
+        if (!name) return;
+        gtag('event', name, {
+          link_url: href,
+          link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 100)
+        });
+      } catch (err) {}
+    });
+  }
+
+  /* =========================================================
+     10) 실행
      ========================================================= */
   function run(fn) {
     try { fn(); } catch (e) {
@@ -1637,6 +1672,7 @@ button{font-family:inherit}
   run(initCopyAddress);
   run(initReveal);
   run(initTopbar);
+  run(initTracking);
 
 })();
 </script>
