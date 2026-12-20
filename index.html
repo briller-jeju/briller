@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F2">
+<title>제주 브리에 Briller · 노형동 1:1 프라이빗 뷰티 컨설팅</title>
+<meta name="description" content="제주시 노형동 속눈썹펌·눈썹 컨설팅·반영구 메이크업. 서경대 메이크업 전공 대표원장이 직접 진행하는 1:1 프라이빗 뷰티 살롱, 제주 브리에(Briller).">
+<meta property="og:title" content="제주 브리에 Briller · 노형동 1:1 프라이빗 뷰티 컨설팅">
+<meta property="og:description" content="눈매와 얼굴형에 맞춘 가장 자연스러운 아름다움. 속눈썹펌 · 눈썹 컨설팅 · 반영구 메이크업 1:1 상담.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23FAF7F2'/%3E%3Cpath d='M40 10a22 22 0 1 0 14 35A19 19 0 0 1 40 10Z' fill='%238C6859'/%3E%3Ccircle cx='46' cy='20' r='2.5' fill='%23B48A78'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Noto+Serif+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* =========================================================
+   제주 브리에 (Briller) — Mobile-first single page
+   Palette: warm ivory · champagne beige · muted rose-taupe
+   ========================================================= */
+:root{
+  --ivory:#FAF7F2;
+  --cream:#F4EEE5;
+  --beige:#EFE8DD;
+  --beige-2:#E4D8C8;
+  --rose:#B48A78;
+  --rose-deep:#8C6859;
+  --rose-dark:#73544A;
+  --espresso:#2F2622;
+  --ink:#463932;
+  --muted:#7B6C63;
+  --soft:#9B897E;
+  --line:rgba(140,104,89,.16);
+  --line-strong:rgba(140,104,89,.30);
+  --white:#FFFDF9;
+  --kakao:#FEE500;
+  --gold:#C49A63;
+  --shadow-sm:0 6px 20px rgba(89,66,54,.06);
+  --shadow-md:0 14px 40px rgba(89,66,54,.10);
+  --radius:22px;
+  --bar-h:70px;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:15px;
+  line-height:1.65;
+  letter-spacing:-.01em;
+  color:var(--espresso);
+  background:var(--ivory);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+body.no-scroll{overflow:hidden}
+img,svg{display:block}
+a{color:inherit}
+button{font-family:inherit}
+::selection{background:rgba(180,138,120,.28)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.icon.solid{fill:currentColor;stroke:none}
+
+/* ---------- App frame ---------- */
+.app{
+  position:relative;
+  max-width:440px;
+  margin:0 auto;
+  min-height:100vh;
+  min-height:100dvh;
+  background:var(--ivory);
+  padding-bottom:calc(var(--bar-h) + 30px + env(safe-area-inset-bottom));
+}
+@media (min-width:520px){
+  body{
+    background:
+      radial-gradient(900px 520px at 12% 0%, rgba(180,138,120,.20), transparent 62%),
+      radial-gradient(820px 620px at 88% 100%, rgba(228,216,200,.75), transparent 66%),
+      #EAE1D5;
+  }
+  .app{box-shadow:0 0 90px rgba(70,48,38,.16)}
+}
+
+/* ---------- Top bar ---------- */
+.topbar{
+  position:fixed;top:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:440px;z-index:40;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 20px;
+  background:rgba(250,247,242,.78);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border-bottom:1px solid transparent;
+  transition:background .3s ease,border-color .3s ease;
+}
+.topbar.is-scrolled{background:rgba(250,247,242,.94);border-bottom-color:var(--line)}
+.topbar-brand{display:flex;align-items:center;gap:9px;text-decoration:none;min-width:0}
+.topbar-logo{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:25px;line-height:1;color:var(--rose-deep);letter-spacing:.01em}
+.topbar-sub{font-family:"Noto Serif KR",serif;font-size:10.5px;font-weight:500;letter-spacing:.2em;color:var(--muted);padding-left:9px;border-left:1px solid var(--line-strong);white-space:nowrap}
+.topbar-cta{
+  display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;
+  padding:8px 13px;border-radius:99px;text-decoration:none;
+  background:rgba(140,104,89,.10);border:1px solid var(--line-strong);
+  color:var(--rose-deep);font-size:12px;font-weight:700;letter-spacing:-.01em;
+  transition:background .2s ease;
+}
+.topbar-cta:hover{background:rgba(140,104,89,.18)}
+.topbar-cta .icon{width:14px;height:14px}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:0 18px;border-radius:99px;
+  font-size:14.5px;font-weight:600;letter-spacing:-.015em;line-height:1.2;
+  text-decoration:none;border:1px solid transparent;cursor:pointer;text-align:center;
+  transition:transform .15s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:active{transform:scale(.97)}
+.btn .icon{width:18px;height:18px}
+.btn-lg{min-height:54px;width:100%;font-size:15.5px}
+.btn-primary{
+  background:linear-gradient(135deg,#9C7765 0%,#8C6859 58%,#7B5A4D 100%);
+  color:#FFFDF9;
+  box-shadow:0 9px 24px rgba(140,104,89,.30);
+}
+.btn-primary:hover{box-shadow:0 12px 28px rgba(140,104,89,.38)}
+.btn-outline{background:rgba(255,253,249,.72);color:var(--espresso);border-color:var(--line-strong)}
+.btn-outline:hover{background:#fff}
+.btn-kakao{background:var(--kakao);color:#3A2A12;box-shadow:0 6px 18px rgba(196,166,20,.24)}
+.btn-kakao:hover{box-shadow:0 8px 22px rgba(196,166,20,.32)}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  padding:98px 22px 42px;text-align:center;
+  background:
+    radial-gradient(130% 68% at 50% 0%, #FFFDF9 0%, rgba(255,253,249,0) 58%),
+    linear-gradient(180deg,#F7F0E7 0%,var(--ivory) 64%);
+}
+.hero::before{
+  content:"";position:absolute;width:300px;height:300px;right:-130px;top:14px;border-radius:50%;
+  background:radial-gradient(circle,rgba(180,138,120,.22) 0%,rgba(180,138,120,0) 68%);
+  pointer-events:none;
+}
+.hero::after{
+  content:"";position:absolute;width:240px;height:240px;left:-130px;top:250px;border-radius:50%;
+  background:radial-gradient(circle,rgba(228,216,200,.75) 0%,rgba(228,216,200,0) 70%);
+  pointer-events:none;
+}
+.hero > *{position:relative;z-index:2}
+.hero-moon{
+  position:absolute;right:24px;top:78px;width:58px;height:58px;
+  color:var(--rose);opacity:.48;transform:rotate(-14deg);z-index:1;
+}
+.hero-spark{position:absolute;color:var(--rose);opacity:.6;z-index:1}
+.hero-spark.s1{left:38px;top:148px;width:15px;height:15px}
+.hero-spark.s2{right:58px;top:196px;width:10px;height:10px;opacity:.45}
+.hero-spark.s3{left:64px;top:312px;width:9px;height:9px;opacity:.4}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  margin:0 auto 24px;padding:8px 15px;border-radius:99px;
+  background:rgba(255,253,249,.78);border:1px solid var(--line);
+  font-size:11.5px;font-weight:500;letter-spacing:.03em;color:var(--rose-deep);
+  box-shadow:0 2px 10px rgba(89,66,54,.04);
+}
+.hero-badge .dot{width:5px;height:5px;border-radius:50%;background:var(--rose)}
+.hero-logo{margin:0;line-height:.84;font-weight:400}
+.logo-script{
+  display:inline-block;padding:0 8px 4px;
+  font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;
+  font-size:clamp(74px,21.5vw,94px);letter-spacing:-.02em;
+  background:linear-gradient(150deg,#6B4E42 0%,#A57A69 46%,#B48A78 68%,#8C6859 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
+.hero-korean{
+  margin:12px 0 0;font-family:"Noto Serif KR",serif;
+  font-size:14.5px;font-weight:500;letter-spacing:.44em;color:var(--rose-deep);
+  padding-left:.44em;
+}
+.hero-orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:20px auto 0;color:var(--rose)}
+.hero-orn::before,.hero-orn::after{content:"";width:36px;height:1px;background:linear-gradient(90deg,transparent,var(--rose));opacity:.6}
+.hero-orn::after{transform:scaleX(-1)}
+.hero-orn .icon{width:15px;height:15px}
+.hero-tagline{
+  margin:18px 0 0;font-family:"Noto Serif KR",serif;
+  font-size:21px;font-weight:500;line-height:1.56;letter-spacing:-.025em;color:var(--espresso);
+}
+.hero-tagline em{font-style:normal;color:var(--rose-deep)}
+.hero-lead{margin:12px 0 0;font-size:13.6px;line-height:1.78;color:var(--muted)}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  margin:26px 0 0;padding:15px 4px;
+  border-radius:18px;background:rgba(255,253,249,.74);
+  border:1px solid var(--line);box-shadow:var(--shadow-sm);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.stat{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:0 2px}
+.stat + .stat::before{content:"";position:absolute;left:0;top:16%;height:68%;width:1px;background:var(--line)}
+.stat strong{
+  font-family:"Cormorant Garamond","Noto Serif KR",serif;
+  font-size:26px;font-weight:600;line-height:1.15;color:var(--espresso);letter-spacing:.01em;
+}
+.stat strong .star{color:var(--gold);font-size:17px;vertical-align:2px;margin-left:1px}
+.stat span{font-size:10.8px;color:var(--muted);letter-spacing:.01em;white-space:nowrap}
+.hero-actions{display:flex;flex-direction:column;gap:9px;margin-top:18px}
+.hero-actions-row{display:flex;gap:9px}
+.hero-actions-row .btn{flex:1;padding:0 10px;font-size:13.5px;min-height:48px}
+.hero-scroll{
+  display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:26px;
+  font-family:"Cormorant Garamond",serif;font-size:10px;letter-spacing:.3em;color:var(--soft);
+}
+.hero-scroll::after{content:"";width:1px;height:26px;background:linear-gradient(180deg,var(--rose),transparent);opacity:.6}
+
+/* ---------- Director card ---------- */
+.director-wrap{padding:26px 22px 0}
+.director-card{
+  padding:20px 18px 18px;border-radius:var(--radius);
+  background:linear-gradient(150deg,#FFFDF9 0%,#F8F2E9 100%);
+  border:1px solid var(--line);box-shadow:var(--shadow-sm);
+}
+.director-top{display:flex;align-items:center;gap:13px}
+.director-avatar{
+  flex:0 0 auto;width:50px;height:50px;border-radius:50%;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,#EFE8DD,#E4D6C6);
+  border:1px solid rgba(180,138,120,.28);
+  font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:27px;color:var(--rose-deep);
+  box-shadow:inset 0 0 0 3px rgba(255,253,249,.65);
+}
+.director-title{font-family:"Noto Serif KR",serif;font-size:16.5px;font-weight:600;letter-spacing:-.02em;margin:3px 0 0;line-height:1.4}
+.director-sub{margin:3px 0 0;font-size:12px;color:var(--muted);line-height:1.55}
+.cred-list{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:9px}
+.cred-list li{display:flex;align-items:flex-start;gap:9px;font-size:13.2px;line-height:1.55;color:var(--ink);letter-spacing:-.01em}
+.cred-ico{
+  flex:0 0 auto;width:18px;height:18px;margin-top:1px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(180,138,120,.16);color:var(--rose-deep);
+}
+.cred-ico .icon{width:11px;height:11px;stroke-width:2.2}
+
+/* ---------- Sections ---------- */
+.section{padding:48px 22px 0}
+.section-head{margin-bottom:18px}
+.eyebrow{
+  display:block;font-family:"Cormorant Garamond",serif;
+  font-size:11px;font-weight:600;letter-spacing:.28em;color:var(--rose);text-transform:uppercase;
+}
+.section-title{
+  margin:5px 0 0;font-family:"Noto Serif KR",serif;
+  font-size:24px;font-weight:600;line-height:1.36;letter-spacing:-.03em;color:var(--espresso);
+}
+.section-desc{margin:8px 0 0;font-size:13.2px;line-height:1.72;color:var(--muted)}
+
+/* ---------- Treatments ---------- */
+.tx-list{display:flex;flex-direction:column;gap:12px}
+.tx-card{
+  position:relative;overflow:hidden;
+  display:grid;grid-template-columns:46px 1fr;gap:14px;
+  padding:20px 18px 18px;border-radius:var(--radius);
+  background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+}
+.tx-card::after{
+  content:attr(data-num);position:absolute;right:14px;top:6px;
+  font-family:"Cormorant Garamond",serif;font-style:italic;font-size:46px;line-height:1;
+  color:rgba(180,138,120,.15);pointer-events:none;
+}
+.tx-icon{
+  width:46px;height:46px;border-radius:16px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#F5EEE4,#EFE8DD);
+  border:1px solid rgba(180,138,120,.20);color:var(--rose-deep);
+}
+.tx-icon .icon{width:24px;height:24px}
+.tx-title{margin:0;font-family:"Noto Serif KR",serif;font-size:17.5px;font-weight:600;letter-spacing:-.025em;line-height:1.4;position:relative;z-index:1}
+.tx-en{display:block;margin-top:2px;font-family:"Cormorant Garamond",serif;font-size:11.5px;font-weight:500;letter-spacing:.17em;color:var(--rose);text-transform:uppercase}
+.tx-desc{margin:8px 0 0;font-size:13.2px;line-height:1.72;color:var(--muted)}
+.tx-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{
+  display:inline-flex;align-items:center;padding:5px 10px;border-radius:99px;
+  background:var(--cream);border:1px solid var(--line);
+  font-size:11.3px;font-weight:500;letter-spacing:.01em;color:var(--rose-deep);line-height:1.3;
+}
+
+/* ---------- Price ---------- */
+.price-tabs{
+  display:flex;gap:7px;overflow-x:auto;margin:0 -22px 12px;padding:2px 22px 6px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.price-tabs::-webkit-scrollbar{display:none}
+.price-tab{
+  flex:0 0 auto;padding:9px 14px;border-radius:99px;white-space:nowrap;
+  border:1px solid var(--line-strong);background:rgba(255,253,249,.6);
+  font-size:12.6px;font-weight:600;letter-spacing:-.01em;color:var(--muted);cursor:pointer;
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.price-tab:hover{background:#fff}
+.price-tab.is-active{background:var(--espresso);color:#FAF7F2;border-color:var(--espresso)}
+.price-card{
+  padding:5px 18px;border-radius:var(--radius);
+  background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+}
+.price-list{list-style:none;margin:0;padding:0}
+.price-item{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:15px 0;border-bottom:1px dashed var(--line);
+  animation:itemIn .28s ease both;
+}
+.price-item:last-child{border-bottom:none}
+.price-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.price-name{font-size:14px;font-weight:600;line-height:1.48;letter-spacing:-.02em;color:var(--espresso)}
+.price-sub{font-size:11.3px;color:var(--soft);letter-spacing:-.005em}
+.price-value{
+  flex:0 0 auto;font-family:"Noto Serif KR",serif;font-size:15.5px;font-weight:600;
+  letter-spacing:-.01em;color:var(--rose-deep);white-space:nowrap;
+}
+.price-value .won{font-family:"Pretendard Variable",sans-serif;font-size:11px;font-weight:500;color:var(--muted);margin-left:1px}
+.price-value.is-var{
+  font-family:"Pretendard Variable",sans-serif;font-size:12px;font-weight:600;color:var(--muted);
+  padding:4px 11px;border-radius:99px;background:var(--cream);
+}
+.badge{
+  display:inline-flex;align-items:center;margin-right:6px;padding:2px 7px;border-radius:6px;
+  font-size:10px;font-weight:700;letter-spacing:.02em;line-height:1.5;vertical-align:2px;
+}
+.badge-hot{background:var(--rose-deep);color:#FFFDF9}
+.badge-set{background:var(--beige);color:var(--rose-deep);border:1px solid var(--line-strong)}
+.price-extra{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:12px;padding:14px 18px;border-radius:18px;
+  background:linear-gradient(135deg,#F3ECE2,#EFE8DD);border:1px solid var(--line);
+}
+.price-extra-left{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;letter-spacing:-.015em}
+.price-extra-left .icon{width:20px;height:20px;color:var(--rose-deep)}
+.price-free{font-family:"Noto Serif KR",serif;font-size:14px;font-weight:600;color:var(--rose-deep)}
+.price-note{margin:11px 2px 0;font-size:11.3px;line-height:1.65;color:var(--soft)}
+
+/* ---------- Reviews ---------- */
+.review-summary{
+  display:grid;grid-template-columns:auto 1fr;align-items:center;gap:16px;
+  padding:18px;border-radius:var(--radius);
+  background:linear-gradient(140deg,#F8F2E9 0%,#F1E9DE 100%);border:1px solid var(--line);
+}
+.rating-score{
+  display:flex;align-items:baseline;gap:3px;
+  font-family:"Cormorant Garamond",serif;font-size:48px;font-weight:600;line-height:1;color:var(--espresso);
+}
+.rating-score small{font-family:"Pretendard Variable",sans-serif;font-size:12px;font-weight:500;color:var(--muted)}
+.rating-stars{display:flex;gap:2px;color:var(--gold)}
+.rating-stars .icon{width:14px;height:14px}
+.rating-meta{margin:5px 0 0;font-size:12px;color:var(--muted);letter-spacing:-.005em}
+.rating-meta strong{color:var(--rose-deep);font-weight:700}
+.keywords{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.keyword{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:99px;
+  background:var(--white);border:1px solid var(--line);
+  font-size:11.8px;font-weight:500;letter-spacing:-.01em;color:var(--ink);
+  box-shadow:0 2px 8px rgba(89,66,54,.03);
+}
+.keyword b{font-family:"Cormorant Garamond",serif;font-size:15.5px;font-weight:700;color:var(--rose-deep);line-height:1}
+.review-scroller{
+  display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+  margin:18px -22px 0;padding:4px 22px 10px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.review-scroller::-webkit-scrollbar{display:none}
+.review-card{
+  position:relative;flex:0 0 82%;scroll-snap-align:start;
+  display:flex;flex-direction:column;padding:20px 18px 16px;
+  background:var(--white);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-sm);
+}
+.review-quote-mark{position:absolute;right:16px;top:15px;width:26px;height:26px;color:rgba(180,138,120,.20)}
+.review-stars{display:flex;gap:2px;color:var(--gold)}
+.review-stars .icon{width:13px;height:13px}
+.review-text{flex:1;margin:10px 0 0;font-size:13.5px;line-height:1.8;letter-spacing:-.012em;color:#3B302B;word-break:keep-all}
+.review-footer{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-top:16px;padding-top:12px;border-top:1px solid var(--line);
+}
+.reviewer{display:flex;flex-direction:column;min-width:0}
+.reviewer-name{font-size:12.8px;font-weight:700;color:var(--espresso)}
+.reviewer-meta{margin-top:1px;font-size:10.8px;color:var(--soft)}
+.visit-badge{
+  flex:0 0 auto;padding:4px 9px;border-radius:99px;
+  background:var(--cream);border:1px solid var(--line);
+  font-size:10.3px;font-weight:600;color:var(--rose-deep);white-space:nowrap;
+}
+.review-dots{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:4px}
+.review-dot{
+  width:6px;height:6px;padding:0;border:0;border-radius:99px;background:var(--beige-2);
+  cursor:pointer;transition:width .25s ease,background .25s ease;
+}
+.review-dot.is-active{width:19px;background:var(--rose)}
+.review-more{display:flex;justify-content:center;margin-top:13px}
+.review-more a{
+  display:inline-flex;align-items:center;gap:4px;padding-bottom:2px;
+  font-size:12.3px;font-weight:500;color:var(--rose-deep);text-decoration:none;
+  border-bottom:1px solid var(--line-strong);
+}
+.review-more .icon{width:13px;height:13px}
+
+/* ---------- Hours & calendar ---------- */
+.hours-card{
+  display:flex;flex-direction:column;padding:6px 18px;
+  background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);
+}
+.hours-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.hours-row:last-child{border-bottom:none}
+.hours-ico{
+  flex:0 0 auto;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
+  background:var(--cream);color:var(--rose-deep);
+}
+.hours-ico .icon{width:18px;height:18px}
+.hours-main{flex:1;min-width:0}
+.hours-label{display:block;font-size:10.5px;font-weight:600;letter-spacing:.08em;color:var(--soft)}
+.hours-value{display:block;font-size:14px;font-weight:600;letter-spacing:-.015em;color:var(--espresso);line-height:1.5}
+.hours-badge{
+  flex:0 0 auto;padding:4px 9px;border-radius:99px;white-space:nowrap;
+  background:var(--cream);border:1px solid var(--line);
+  font-size:10.3px;font-weight:600;color:var(--rose-deep);
+}
+.cal-card{
+  margin-top:12px;padding:18px;border-radius:var(--radius);
+  background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+}
+.cal-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.cal-month{font-family:"Noto Serif KR",serif;font-size:20px;font-weight:600;letter-spacing:-.01em;color:var(--espresso)}
+.cal-month span{
+  margin-left:8px;font-family:"Cormorant Garamond",serif;font-style:italic;
+  font-size:12px;font-weight:500;letter-spacing:.18em;color:var(--rose);
+}
+.cal-weekdays,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.cal-weekdays{margin-bottom:2px}
+.cal-weekdays span{padding:6px 0;font-size:10.5px;font-weight:600;letter-spacing:.02em;color:var(--soft)}
+.cal-weekdays span:first-child{color:#B47A6E}
+.cal-weekdays span:last-child{color:#8D7F93}
+.cal-cell{
+  position:relative;height:42px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:"Cormorant Garamond","Noto Serif KR",serif;font-size:13px;font-weight:600;color:var(--espresso);
+}
+.cal-cell .d{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;line-height:1}
+.cal-cell.is-empty{visibility:hidden}
+.cal-cell.is-sun .d{color:#B47A6E}
+.cal-cell.is-sat .d{color:#8D7F93}
+.cal-cell.is-today .d{
+  background:var(--espresso);color:#FAF7F2;
+  box-shadow:0 0 0 3px rgba(180,138,120,.24);
+  font-weight:700;
+}
+.cal-cell.is-today::after{
+  content:"오늘";position:absolute;bottom:0;
+  font-family:"Pretendard Variable",sans-serif;font-size:8px;font-weight:700;letter-spacing:.03em;color:var(--rose-deep);
+}
+.cal-cell.is-closed .d{
+  background:repeating-linear-gradient(135deg,#F3E4DE,#F3E4DE 3px,#FAF1EC 3px,#FAF1EC 6px);
+  color:#A77B6B;text-decoration:line-through;text-decoration-thickness:1px;
+}
+.cal-cell.is-closed::after{
+  content:"휴무";position:absolute;bottom:0;
+  font-family:"Pretendard Variable",sans-serif;font-size:8px;font-weight:700;letter-spacing:.03em;color:var(--rose-deep);
+}
+.cal-cell.is-today.is-closed .d{box-shadow:0 0 0 2px var(--rose)}
+.cal-foot{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:10px;padding-top:12px;border-top:1px dashed var(--line);
+  font-size:12px;font-weight:500;color:var(--muted);letter-spacing:-.005em;text-align:center;
+}
+.cal-foot .dot{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:var(--rose)}
+.cal-legend{display:flex;justify-content:center;gap:14px;margin-top:8px;font-size:10.3px;color:var(--soft)}
+.legend-item{display:inline-flex;align-items:center;gap:5px}
+.legend-dot{width:9px;height:9px;border-radius:50%;background:var(--espresso)}
+.legend-dot.closed{
+  background:repeating-linear-gradient(135deg,#F3E4DE,#F3E4DE 3px,#FAF1EC 3px,#FAF1EC 6px);
+  border:1px solid rgba(140,104,89,.3);
+}
+
+/* ---------- Location ---------- */
+.addr-card{
+  padding:20px 18px 18px;border-radius:var(--radius);
+  background:linear-gradient(150deg,#FFFDF9 0%,#F7F1E8 100%);
+  border:1px solid var(--line);box-shadow:var(--shadow-sm);
+}
+.addr-top{display:flex;align-items:flex-start;gap:12px}
+.addr-pin{
+  flex:0 0 auto;width:38px;height:38px;border-radius:14px;display:grid;place-items:center;
+  background:var(--beige);color:var(--rose-deep);
+}
+.addr-pin .icon{width:20px;height:20px}
+.addr-label{display:block;font-size:10.5px;font-weight:600;letter-spacing:.1em;color:var(--soft)}
+.addr-text{
+  font-style:normal;
+  margin:3px 0 0;font-family:"Noto Serif KR",serif;font-size:16.5px;font-weight:600;
+  line-height:1.55;letter-spacing:-.025em;color:var(--espresso);word-break:keep-all;
+}
+.addr-text small{
+  display:block;margin-top:2px;font-family:"Pretendard Variable",sans-serif;
+  font-size:12px;font-weight:500;color:var(--muted);letter-spacing:0;
+}
+.copy-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  margin-top:14px;padding:12px 14px;border-radius:14px;
+  background:rgba(140,104,89,.08);border:1px dashed var(--line-strong);
+  font-size:13px;font-weight:600;letter-spacing:-.01em;color:var(--rose-deep);cursor:pointer;
+  transition:background .2s ease,color .2s ease,border-color .2s ease,transform .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.copy-btn:hover{background:rgba(140,104,89,.14)}
+.copy-btn:active{transform:scale(.98)}
+.copy-btn .icon{width:16px;height:16px}
+.copy-btn.is-copied{background:var(--rose-deep);border-style:solid;border-color:var(--rose-deep);color:#FFFDF9}
+.info-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.info-item{
+  display:flex;align-items:flex-start;gap:12px;padding:14px 16px;
+  background:var(--white);border:1px solid var(--line);border-radius:16px;text-decoration:none;
+}
+.info-ico{
+  flex:0 0 auto;width:30px;height:30px;margin-top:1px;border-radius:10px;display:grid;place-items:center;
+  background:var(--cream);color:var(--rose-deep);
+}
+.info-ico .icon{width:16px;height:16px}
+.info-text{flex:1;min-width:0;font-size:13px;line-height:1.65;letter-spacing:-.01em;color:#4B3E38;word-break:keep-all}
+.info-text strong{display:block;margin-bottom:2px;font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--soft)}
+.info-item-link{align-items:center;transition:background .2s ease}
+.info-item-link:hover{background:#FFFEFB}
+.tel-num{
+  font-family:"Cormorant Garamond","Noto Serif KR",serif;font-size:18px;font-weight:600;
+  letter-spacing:.02em;color:var(--espresso);text-decoration:none;
+}
+.info-go{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;padding:7px 11px;border-radius:99px;
+  background:var(--cream);border:1px solid var(--line);font-size:11px;font-weight:600;color:var(--rose-deep);white-space:nowrap;
+}
+.info-go .icon{width:12px;height:12px}
+.map-buttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.map-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;padding:15px 10px;
+  border-radius:16px;background:var(--white);border:1px solid var(--line-strong);
+  font-size:13.5px;font-weight:700;letter-spacing:-.01em;color:var(--espresso);text-decoration:none;
+  transition:transform .15s ease,box-shadow .2s ease,background .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.map-btn:hover{background:#FFFEFB;box-shadow:var(--shadow-sm)}
+.map-btn:active{transform:scale(.97)}
+.map-badge{flex:0 0 auto;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:11.5px;font-weight:800;line-height:1}
+.map-badge.naver{background:#03C75A;color:#fff}
+.map-badge.kakao{background:var(--kakao);color:#3A1D1D}
+.map-badge .icon{width:13px;height:13px}
+
+/* ---------- Footer ---------- */
+.footer{
+  margin-top:52px;padding:32px 22px 20px;text-align:center;
+  border-top:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(239,232,221,0) 0%,rgba(239,232,221,.62) 100%);
+}
+.footer-orn{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:10px;color:var(--rose)}
+.footer-orn .icon{width:14px;height:14px}
+.footer-orn::before,.footer-orn::after{content:"";width:28px;height:1px;background:var(--rose);opacity:.4}
+.footer-logo{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:32px;line-height:1;color:var(--rose-deep)}
+.footer-kr{margin-top:7px;font-family:"Noto Serif KR",serif;font-size:11px;font-weight:500;letter-spacing:.32em;color:var(--muted);padding-left:.32em}
+.footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:15px}
+.footer-links a{font-size:11.8px;font-weight:500;color:var(--muted);text-decoration:none}
+.footer-links a:hover{color:var(--rose-deep)}
+.footer-info{margin-top:14px;font-size:10.8px;line-height:1.9;color:var(--soft);letter-spacing:.005em}
+.footer-info b{font-weight:600;color:var(--muted)}
+.footer-copy{margin-top:12px;font-size:10px;letter-spacing:.08em;color:#B3A59A}
+
+/* ---------- Sticky bottom bar ---------- */
+.sticky-bar{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:440px;z-index:50;
+  display:flex;gap:8px;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(250,247,242,.90);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border-top:1px solid var(--line);
+}
+.bar-btn{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:7px;
+  min-height:50px;border-radius:16px;text-decoration:none;
+  font-size:13.8px;font-weight:700;letter-spacing:-.015em;
+  transition:transform .15s ease,box-shadow .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.bar-btn:active{transform:scale(.97)}
+.bar-btn .icon{width:18px;height:18px}
+.bar-kakao{background:var(--kakao);color:#3A2A12;box-shadow:0 4px 14px rgba(196,166,20,.20)}
+.bar-primary{
+  flex:1.25;background:linear-gradient(135deg,#9C7765 0%,#8C6859 60%,#7B5A4D 100%);
+  color:#FFFDF9;box-shadow:0 6px 18px rgba(140,104,89,.30);
+}
+
+/* ---------- Floating event pill ---------- */
+.event-pill{
+  position:fixed;z-index:45;
+  right:max(16px,calc((100vw - 440px) / 2 + 16px));
+  bottom:calc(var(--bar-h) + 16px + env(safe-area-inset-bottom));
+  display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border-radius:99px;
+  background:#FFFDF9;border:1px solid rgba(140,104,89,.32);
+  color:var(--rose-deep);font-size:12.3px;font-weight:700;letter-spacing:-.01em;
+  box-shadow:0 8px 24px rgba(89,66,54,.18);cursor:pointer;
+  transition:transform .2s ease,opacity .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.event-pill:active{transform:scale(.95)}
+.event-pill .icon{width:15px;height:15px}
+.event-pill::after{
+  content:"";position:absolute;top:-2px;right:-2px;width:9px;height:9px;border-radius:50%;
+  background:var(--rose);border:2px solid var(--ivory);animation:pulse 2.4s ease-in-out infinite;
+}
+
+/* ---------- Event bottom sheet ---------- */
+.sheet-overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center}
+.sheet-backdrop{
+  position:absolute;inset:0;background:rgba(47,38,34,.48);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  animation:fadeIn .3s ease both;
+}
+.sheet{
+  position:relative;width:100%;max-width:440px;max-height:90dvh;overflow-y:auto;
+  padding:10px 22px calc(16px + env(safe-area-inset-bottom));
+  border-radius:28px 28px 0 0;
+  background:linear-gradient(180deg,#FFFDF9 0%,#FAF3EA 100%);
+  box-shadow:0 -18px 60px rgba(47,38,34,.28);
+  animation:sheetUp .44s cubic-bezier(.22,.85,.3,1) both;
+  overscroll-behavior:contain;
+}
+.sheet-handle{width:40px;height:4px;margin:0 auto 8px;border-radius:99px;background:rgba(140,104,89,.26)}
+.sheet-close{
+  position:absolute;right:14px;top:14px;z-index:2;width:36px;height:36px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(255,253,249,.85);
+  border:1px solid var(--line);color:var(--muted);cursor:pointer;
+  transition:background .2s ease,color .2s ease;
+}
+.sheet-close:hover{background:#fff;color:var(--espresso)}
+.sheet-close .icon{width:15px;height:15px}
+.sheet-visual{position:relative;height:74px;margin:0 -22px 6px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sheet-visual::before{
+  content:"";position:absolute;top:-74px;width:210px;height:210px;border-radius:50%;
+  background:radial-gradient(circle,rgba(180,138,120,.22) 0%,rgba(180,138,120,0) 68%);
+}
+.sheet-moon{width:54px;height:54px;color:var(--rose);opacity:.85;transform:rotate(-14deg)}
+.sheet-spark{position:absolute;color:var(--rose);opacity:.65}
+.sheet-spark.s1{left:32%;top:22px;width:13px;height:13px}
+.sheet-spark.s2{right:31%;top:42px;width:9px;height:9px;opacity:.45}
+.sheet-eyebrow{text-align:center;font-size:10.5px;letter-spacing:.3em}
+.sheet-title{
+  margin:8px 0 0;font-family:"Noto Serif KR",serif;font-size:24px;font-weight:600;
+  line-height:1.44;letter-spacing:-.03em;text-align:center;color:var(--espresso);white-space:pre-line;
+}
+.sheet-desc{margin:8px 0 0;font-size:12.6px;line-height:1.66;color:var(--muted);text-align:center;letter-spacing:-.01em}
+.event-perks{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.event-perk{
+  display:flex;align-items:center;gap:12px;padding:14px 15px;border-radius:16px;
+  background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+}
+.perk-num{
+  flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,#EFE8DD,#E4D6C6);color:var(--rose-deep);
+  font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:700;font-size:14px;line-height:1;
+}
+.perk-text{font-size:13.4px;line-height:1.55;letter-spacing:-.012em;color:var(--ink);word-break:keep-all}
+.perk-text strong{
+  font-weight:700;color:var(--rose-deep);
+  background:linear-gradient(transparent 60%,rgba(180,138,120,.24) 60%);
+  padding:0 1px;
+}
+.sheet-actions{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.sheet-actions .btn{width:100%}
+.sheet-foot{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:10px}
+.sheet-textbtn{
+  padding:8px 6px;border:0;background:none;cursor:pointer;
+  font-size:12px;font-weight:500;color:var(--muted);text-decoration:underline;
+  text-decoration-color:var(--line-strong);text-underline-offset:3px;
+  -webkit-tap-highlight-color:transparent;
+}
+.sheet-textbtn.sheet-later{color:var(--rose-deep);font-weight:600;text-decoration:none}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(var(--bar-h) + 26px + env(safe-area-inset-bottom));z-index:120;
+  transform:translate(-50%,10px);padding:11px 18px;border-radius:99px;
+  background:rgba(47,38,34,.93);color:#FAF7F2;font-size:12.3px;font-weight:500;letter-spacing:-.01em;
+  box-shadow:0 10px 30px rgba(47,38,34,.28);white-space:nowrap;max-width:calc(100vw - 32px);
+  overflow:hidden;text-overflow:ellipsis;
+  opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;
+}
+.toast.is-show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Motion ---------- */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes itemIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.55}}
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.8,.3,1)}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  .js .reveal{opacity:1 !important;transform:none !important}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ SVG icon sprite ============ -->
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h2M14 14h2M8 17.5h2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5c0 4.4-4 8-9 8-1 0-2-.2-2.9-.4L4 21l1.3-3.5C3.9 16 3 13.9 3 11.5 3 7.1 7 3.5 12 3.5s9 3.6 9 8Z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.2 6.8h.01"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l1.5 4.5-2.2 1.7a13 13 0 0 0 5.5 5.5l1.7-2.2L20 15v4a1.5 1.5 0 0 1-1.6 1.5C10.7 20 4 13.3 3.5 5.6A1.5 1.5 0 0 1 5 4Z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v8A2.5 2.5 0 0 0 7.5 17H8"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-park" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 17V7.5h3.2a3 3 0 0 1 0 6H9.5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.1"/><path d="M8.4 2.8 7 5.2M12 1.8V5M15.6 2.8 17 5.2"/></symbol>
+  <symbol id="i-brow" viewBox="0 0 24 24"><path d="M3 11.5c2.8-4.2 7.3-5.6 11-4.6 2.6.7 4.6 2.3 7 4.1"/><path d="M4.5 17.5c3.5 1.8 10.5 1.8 15-1.5"/><path d="M8.5 9.2c1.6-.6 3.4-.8 5.2-.4"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="m14.5 4.5 5 5L8 21H3v-5L14.5 4.5Z"/><path d="m12.5 6.5 5 5"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12M12 8v13"/><path d="M12 8C10.5 4.5 6 4.5 6.5 7.2 7 9 10 8 12 8Zm0 0c1.5-3.5 6-3.5 5.5-.8C17 9 14 8 12 8Z"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3.5 6.2v13.4L9 17.4l6 2.2 5.5-2.4V3.8L15 6.2 9 4Z"/><path d="M9 4v13.4M15 6.2v13.4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.7l6.1-.9L12 3.2Z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.5c.8 5.4 4.1 8.7 9.5 9.5-5.4.8-8.7 4.1-9.5 9.5-.8-5.4-4.1-8.7-9.5-9.5 5.4-.8 8.7-4.1 9.5-9.5Z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 64 64"><path d="M40 8a25 25 0 1 0 16 40A22 22 0 0 1 40 8Z"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M9.5 6C6.5 7.5 4.8 10.2 4.8 13.6c0 2.4 1.4 4 3.4 4 1.8 0 3.1-1.3 3.1-3.1 0-1.7-1.2-3-2.9-3-.3 0-.6 0-.8.1.3-1.5 1.4-2.8 3.1-3.8L9.5 6Zm9 0c-3 1.5-4.7 4.2-4.7 7.6 0 2.4 1.4 4 3.4 4 1.8 0 3.1-1.3 3.1-3.1 0-1.7-1.2-3-2.9-3-.3 0-.6 0-.8.1.3-1.5 1.4-2.8 3.1-3.8L18.5 6Z"/></symbol>
+</svg>
+
+<div class="app" id="top">
+
+  <!-- ============ Top bar ============ -->
+  <header class="topbar" id="topbar">
+    <a class="topbar-brand" href="#top" aria-label="제주 브리에 홈으로">
+      <span class="topbar-logo">Briller</span>
+      <span class="topbar-sub">제주 브리에</span>
+    </a>
+    <a class="topbar-cta" href="https://m.place.naver.com/place/1713395517/home" target="_blank" rel="noopener noreferrer">
+      <svg class="icon" aria-hidden="true"><use href="#i-cal"></use></svg>예약
+    </a>
+  </header>
+
+  <!-- ============ Hero ============ -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <svg class="hero-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+    <svg class="hero-spark s1" aria-hidden="true"><use href="#i-spark"></use></svg>
+    <svg class="hero-spark s2" aria-hidden="true"><use href="#i-spark"></use></svg>
+    <svg class="hero-spark s3" aria-hidden="true"><use href="#i-spark"></use></svg>
+
+    <p class="hero-badge"><span class="dot" aria-hidden="true"></span>제주시 노형동 · 1:1 프라이빗 뷰티 컨설팅</p>
+
+    <h1 class="hero-logo" id="heroTitle"><span class="logo-script">Briller</span></h1>
+    <p class="hero-korean">제주 브리에</p>
+
+    <div class="hero-orn" aria-hidden="true"><svg class="icon solid"><use href="#i-spark"></use></svg></div>
+
+    <p class="hero-tagline">눈매와 얼굴형에 맞춘,<br><em>가장 자연스러운 아름다움</em></p>
+    <p class="hero-lead">서경대 메이크업 전공 대표원장이<br>1:1 상담부터 시술까지 직접 진행합니다.</p>
+
+    <div class="hero-stats" role="list" aria-label="브리에 주요 지표">
+      <div class="stat" role="listitem">
+        <strong>4.92<span class="star" aria-hidden="true">★</span></strong>
+        <span>네이버 평점</span>
+      </div>
+      <div class="stat" role="listitem">
+        <strong>148</strong>
+        <span>방문자 리뷰</span>
+      </div>
+      <div class="stat" role="listitem">
+        <strong>99%</strong>
+        <span>재방문·소개 예약률</span>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="https://m.place.naver.com/place/1713395517/home" target="_blank" rel="noopener noreferrer">
+        <svg class="icon" aria-hidden="true"><use href="#i-cal"></use></svg>네이버 예약하기
+      </a>
+      <div class="hero-actions-row">
+        <a class="btn btn-kakao" href="http://pf.kakao.com/_iWExeb" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg>카카오톡 문의
+        </a>
+        <a class="btn btn-outline" href="https://www.instagram.com/briller_eyebrows" target="_blank" rel="noopener noreferrer">
+          <svg class="icon" aria-hidden="true"><use href="#i-insta"></use></svg>인스타그램
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-scroll" aria-hidden="true">SCROLL</div>
+  </section>
+
+  <!-- ============ Director ============ -->
+  <section class="director-wrap" aria-label="원장 소개">
+    <article class="director-card reveal">
+      <div class="director-top">
+        <div class="director-avatar" aria-hidden="true">B</div>
+        <div>
+          <span class="eyebrow">Director</span>
+          <h2 class="director-title">1:1 프라이빗 뷰티 컨설팅</h2>
+          <p class="director-sub">메이크업 디자인 전공 대표원장이 직접 상담하고 시술합니다.</p>
+        </div>
+      </div>
+      <ul class="cred-list">
+        <li><span class="cred-ico" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>서경대 메이크업 전공 대표원장 · 1:1 상담 시술</li>
+        <li><span class="cred-ico" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>종합 미용사 면허증 보유</li>
+        <li><span class="cred-ico" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>간호조무사 국가자격증 보유</li>
+        <li><span class="cred-ico" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>前 압구정 반영구센터 근무</li>
+        <li><span class="cred-ico" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>재방문 및 소개 예약률 99%</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- ============ Signature treatments ============ -->
+  <section class="section" id="treatments" aria-labelledby="txTitle">
+    <div class="section-head reveal">
+      <span class="eyebrow">Signature</span>
+      <h2 class="section-title" id="txTitle">시그니처 시술</h2>
+      <p class="section-desc">나의 눈매와 얼굴형을 먼저 살피고,<br>가장 자연스럽게 어울리는 디자인을 찾아드려요.</p>
+    </div>
+
+    <div class="tx-list">
+      <article class="tx-card reveal" data-num="01">
+        <div class="tx-icon" aria-hidden="true"><svg class="icon"><use href="#i-eye"></use></svg></div>
+        <div>
+          <h3 class="tx-title">속눈썹펌</h3>
+          <span class="tx-en">Lash Perm</span>
+          <p class="tx-desc">눈매와 쌍꺼풀 라인에 맞춰 찝힘 없이 꼼꼼하게, 자극 없이 편안한 시술.</p>
+          <div class="tx-tags">
+            <span class="tag">영양 케라틴펌</span>
+            <span class="tag">블랙 틴팅펌</span>
+            <span class="tag">언더펌</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="tx-card reveal" data-num="02">
+        <div class="tx-icon" aria-hidden="true"><svg class="icon"><use href="#i-brow"></use></svg></div>
+        <div>
+          <h3 class="tx-title">눈썹 컨설팅 &amp; 브로우 리프트</h3>
+          <span class="tx-en">Brow Consulting</span>
+          <p class="tx-desc">얼굴형과 눈썹 결을 분석한 맞춤 디자인. 남성 눈썹 정리·컨설팅도 인기예요.</p>
+          <div class="tx-tags">
+            <span class="tag">맞춤 눈썹 디자인</span>
+            <span class="tag">브로우 리프트</span>
+            <span class="tag">남성 눈썹 정리</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="tx-card reveal" data-num="03">
+        <div class="tx-icon" aria-hidden="true"><svg class="icon"><use href="#i-pen"></use></svg></div>
+        <div>
+          <h3 class="tx-title">반영구 메이크업</h3>
+          <span class="tx-en">Semi-Permanent</span>
+          <p class="tx-desc">눈썹 · 입술 · 아이라인 · 헤어라인 · 미인점. 1:1 맞춤 디자인 상담으로 진행합니다.</p>
+          <div class="tx-tags">
+            <span class="tag">눈썹</span>
+            <span class="tag">입술</span>
+            <span class="tag">아이라인</span>
+            <span class="tag">헤어라인</span>
+            <span class="tag">미인점</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ Menu & price ============ -->
+  <section class="section" id="price" aria-labelledby="priceTitle">
+    <div class="section-head reveal">
+      <span class="eyebrow">Menu &amp; Price</span>
+      <h2 class="section-title" id="priceTitle">메뉴 · 가격표</h2>
+      <p class="section-desc">브리에의 시술 메뉴와 가격을 한눈에 확인하세요.</p>
+    </div>
+
+    <div class="price-tabs" role="tablist" aria-label="가격표 카테고리">
+      <button class="price-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">전체</button>
+      <button class="price-tab" type="button" role="tab" aria-selected="false" data-filter="lash">속눈썹펌</button>
+      <button class="price-tab" type="button" role="tab" aria-selected="false" data-filter="brow">눈썹·브로우</button>
+      <button class="price-tab" type="button" role="tab" aria-selected="false" data-filter="set">세트</button>
+      <button class="price-tab" type="button" role="tab" aria-selected="false" data-filter="semi">반영구·회원권</button>
+    </div>
+
+    <div class="price-card reveal">
+      <ul class="price-list" id="priceList" role="tabpanel" aria-label="시술 가격 목록">
+        <li class="price-item" data-cat="lash">
+          <div class="price-info"><span class="price-name">영양 케라틴펌</span></div>
+          <span class="price-value">40,000<span class="won">원</span></span>
+        </li>
+        <li class="price-item" data-cat="lash">
+          <div class="price-info"><span class="price-name">블랙 틴팅펌</span></div>
+          <span class="price-value">40,000<span class="won">원</span></span>
+        </li>
+        <li class="price-item" data-cat="lash">
+          <div class="price-info"><span class="price-name">영양 케라틴펌 + 언더펌</span></div>
+          <span class="price-value">70,000<span class="won">원</span></span>
+        </li>
+        <li class="price-item" data-cat="lash">
+          <div class="price-info"><span class="price-name">블랙 틴팅펌 + 언더펌</span></div>
+          <span class="price-value">70,000<span class="won">원</span></span>
+        </li>
+        <li class="price-item" data-cat="brow">
+          <div class="price-info"><span class="price-name"><span class="badge badge-hot">강추!</span>프리미엄 눈썹 컨설팅</span></div>
+          <span class="price-value">35,000<span class="won">원</span></span>
+        </li>
+        <li class="price-item" data-cat="brow">
+          <div class="price-info"><span class="price-name">브로우 리프트 + 눈썹정리</span></div>
+          <span class="price-value">30,000<span class="won">원</span></span>
+        </li>
+        <li class="price-item" data-cat="brow">
+          <div class="price-info"><span class="price-name">눈썹 컨설팅</span></div>
+          <span class="price-value">20,000<span class="won">원</span></span>
+        </li>
+        <li class="price-item" data-cat="set">
+          <div class="price-info"><span class="price-name"><span class="badge badge-set">SET</span>속눈썹펌 + 브로우리프트 + 눈썹정리</span></div>
+          <span class="price-value">65,000<span class="won">원</span></span>
+        </li>
+        <li class="price-item" data-cat="semi">
+          <div class="price-info">
+            <span class="price-name">눈썹 · 입술 · 아이라인</span>
+            <span class="price-sub">디자인 상담</span>
+          </div>
+          <span class="price-value is-var">변동</span>
+        </li>
+        <li class="price-item" data-cat="semi">
+          <div class="price-info">
+            <span class="price-name">가르마 · 정수리 · M자 헤어라인 쉐딩 채움</span>
+            <span class="price-sub">디자인 상담</span>
+          </div>
+          <span class="price-value is-var">변동</span>
+        </li>
+        <li class="price-item" data-cat="semi">
+          <div class="price-info"><span class="price-name">회원권 12만 포인트</span></div>
+          <span class="price-value">100,000<span class="won">원</span></span>
+        </li>
+        <li class="price-item" data-cat="semi">
+          <div class="price-info"><span class="price-name">회원권 24만 포인트</span></div>
+          <span class="price-value">200,000<span class="won">원</span></span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="price-extra reveal">
+      <div class="price-extra-left">
+        <svg class="icon" aria-hidden="true"><use href="#i-park"></use></svg>무료 주차 가능
+      </div>
+      <span class="price-free">무료</span>
+    </div>
+    <p class="price-note">표시된 ‘변동’ 금액은 디자인 상담 후 안내됩니다. 정확한 예약 시간과 금액은 네이버 예약·카카오톡으로 확인해 주세요.</p>
+  </section>
+
+  <!-- ============ Reviews ============ -->
+  <section class="section" id="reviews" aria-labelledby="reviewTitle">
+    <div class="section-head reveal">
+      <span class="eyebrow">Review</span>
+      <h2 class="section-title" id="reviewTitle">실제 고객 후기</h2>
+      <p class="section-desc">네이버 플레이스에 남겨주신 방문자 리뷰를 그대로 담았어요.</p>
+    </div>
+
+    <div class="review-summary reveal">
+      <div>
+        <div class="rating-score">4.92<small>/ 5.0</small></div>
+      </div>
+      <div>
+        <div class="rating-stars" aria-label="별점 5점 만점에 4.92점">
+          <svg class="icon solid" aria-hidden="true"><use href="#i-star"></use></svg>
+          <svg class="icon solid" aria-hidden="true"><use href="#i-star"></use></svg>
+          <svg class="icon solid" aria-hidden="true"><use href="#i-star"></use></svg>
+          <svg class="icon solid" aria-hidden="true"><use href="#i-star"></use></svg>
+          <svg class="icon solid" aria-hidden="true"><use href="#i-star"></use></svg>
+        </div>
+        <p class="rating-meta">네이버 플레이스 <strong>리뷰 148건</strong> 기준</p>
+      </div>
+    </div>
+
+    <div class="keywords reveal" aria-label="고객들이 많이 선택한 키워드">
+      <span class="keyword">친절해요 <b>121</b></span>
+      <span class="keyword">맞춤 디자인을 잘해줘요 <b>113</b></span>
+      <span class="keyword">시술이 꼼꼼해요 <b>110</b></span>
+      <span class="keyword">자연스러워요 <b>69</b></span>
+      <span class="keyword">눈이 편안해요 <b>40</b></span>
+    </div>
+
+    <div class="review-scroller reveal" id="reviewScroller" tabindex="0" aria-label="네이버 방문자 리뷰 모음 (좌우로 넘겨 보세요)">
+      <article class="review-card">
+        <svg class="review-quote-mark icon solid" aria-hidden="true"><use href="#i-quote"></use></svg>
+        <div class="review-stars" aria-label="별점 5점">
+          <svg class="icon solid" aria-hidden="true"><use href="#i-star"></use></svg><svg class="icon solid" aria-hidden="true"><use href="#i-star"></use></svg><svg class="icon solid" aria-hidden="true"><use href="#i-star"></use></svg><svg class="icon solid" aria-hidden="true"><use href="#i-star"></use></svg><svg class="icon solid" aria-hidden="true"><use href="#i-star"></use></svg>
+        </div>
+        <p class="review-text">제가 항상 가는 곳인데 오랜만에 방문했어용❣️ 매번 자연스럽게 나오는 컬만 받다가 처음으로 빠짝 올려달라고 해봤습니당😊 … 시술 받는동안 눈 편하고 이쁘게 나오고 유지력도 좋고.. 속눈썹 근처에 있는 잔털 조차도 뽑을지 세심하게 물어봐주십니당🥰 항상 친절하게 잘 해주셔서 감사해용</p>
+        <div class="review-footer">
+          <div class="reviewer">
+            <span class="reviewer-name">A빈</span>
+            <span class="reviewer-meta">2026.12.18. 방문 · 네이버 방문자 리뷰</span>
+          </div>
+          <span class="visit-badge">6번째 방문</span>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <svg class="review-quote-mark icon solid" aria-hidden="true"><use href="#i-quote"></use></svg>
+        <div class="review-stars" aria-label="별점 5점">
+          <svg class="icon solid" aria-hidden="true"><use href="#i-star"></use></svg><svg class="icon solid" aria-hidden="true"><use href="#i-star"></use></svg><svg class="icon solid" aria-hidden="true"><use href="#i-star"></use></svg><svg class="icon solid" aria-hidden="true"><use href="#i-star"></use></svg><svg class="icon solid" aria-hidden="true"><use href="#i-star"></use></svg>
+        </div>
+        <p class="review-text">남자 눈썹 정리하러 한번씩 가고있는데 정말 꼼꼼하게 잘 봐주시고 저한테 맞게 컨설팅까지 매번 친절하게 해주시네요. 남자는 눈썹만 정리되어도 인상이 달라지는데 여기 다녀오면 매번 너무 깔끔해져서 돌아와요!</p>
+        <div class="review-footer">
+          <div class="reviewer">
+            <span class="reviewer-name">new****</span>
+            <span class="reviewer-meta">2026.12.04. 방문 · 네이버 방문자 리뷰</span>
+          </div>
+          <span class="visit-badge">4번째 방문</span>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <svg class="review-quote-mark icon solid" aria-hidden="true"><use href="#i-quote"></use></svg>
+        <div class="review-stars" aria-label="별점 5점">
+          <svg class="icon solid" aria-hidden="true"><use href="#i-star"></use></svg><svg class="icon solid" aria-hidden="true"><use href="#i-star"></use></svg><svg class="icon solid" aria-hidden="true"><use href="#i-star"></use></svg><svg class="icon solid" aria-hidden="true"><use href="#i-star"></use></svg><svg class="icon solid" aria-hidden="true"><use href="#i-star"></use></svg>
+        </div>
+        <p class="review-text">쭉~이용중입니다~^^ 유지력도 좋고 시술과정도 편안해요 보통은 잠이 드는데 오늘은 원장님과 수다떨다보니 끝나있었어요 🤣</p>
+        <div class="review-footer">
+          <div class="reviewer">
+            <span class="reviewer-name">dri****</span>
+            <span class="reviewer-meta">2026.12.04. 방문 · 네이버 방문자 리뷰</span>
+          </div>
+          <span class="visit-badge">4번째 방문</span>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <svg class="review-quote-mark icon solid" aria-hidden="true"><use href="#i-quote"></use></svg>
+        <div class="review-stars" aria-label="별점 5점">
+          <svg class="icon solid" aria-hidden="true"><use href="#i-star"></use></svg><svg class="icon solid" aria-hidden="true"><use href="#i-star"></use></svg><svg class="icon solid" aria-hidden="true"><use href="#i-star"></use></svg><svg class="icon solid" aria-hidden="true"><use href="#i-star"></use></svg><svg class="icon solid" aria-hidden="true"><use href="#i-star"></use></svg>
+        </div>
+        <p class="review-text">오랜만에 완전 마음이 드는 속눈썹임니다! 친절하게 잘 상담해주시고 눈시림도 없어서 잠깐 자다깼는데 이쁜 속눈썹이 장착!!!!! 신제주 속눈썹펌은 브리에 입니다!! 진심⭐️⭐️⭐️⭐️⭐️</p>
+        <div class="review-footer">
+          <div class="reviewer">
+            <span class="reviewer-name">김민서95</span>
+            <span class="reviewer-meta">2026.12.03. 방문 · 네이버 방문자 리뷰</span>
+          </div>
+          <span class="visit-badge">1번째 방문</span>
+        </div>
+      </article>
+
+      <article class="review-card">
+        <svg class="review-quote-mark icon solid" aria-hidden="true"><use href="#i-quote"></use></svg>
+        <div class="review-stars" aria-label="별점 5점">
+          <svg class="icon solid" aria-hidden="true"><use href="#i-star"></use></svg><svg class="icon solid" aria-hidden="true"><use href="#i-star"></use></svg><svg class="icon solid" aria-hidden="true"><use href="#i-star"></use></svg><svg class="icon solid" aria-hidden="true"><use href="#i-star"></use></svg><svg class="icon solid" aria-hidden="true"><use href="#i-star"></use></svg>
+        </div>
+        <p class="review-text">꼼꼼하면서 손도 빠르시고 속눈썹에 맞는 관리법까지 알려주시는 브리에 원장님! 그리고 다정하시기까지.. 제주 속펌 유목민분들 여기입니다 🖤</p>
+        <div class="review-footer">
+          <div class="reviewer">
+            <span class="reviewer-name">킁9818</span>
+            <span class="reviewer-meta">2026.12.04. 방문 · 네이버 방문자 리뷰</span>
+          </div>
+          <span class="visit-badge">3번째 방문</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="review-dots" id="reviewDots" aria-label="리뷰 카드 위치"></div>
+
+    <div class="review-more">
+      <a href="https://m.place.naver.com/place/1713395517/review/visitor" target="_blank" rel="noopener noreferrer">네이버에서 리뷰 더 보기<svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    </div>
+  </section>
+
+  <!-- ============ Hours & calendar ============ -->
+  <section class="section" id="hours" aria-labelledby="hoursTitle">
+    <div class="section-head reveal">
+      <span class="eyebrow">Hours</span>
+      <h2 class="section-title" id="hoursTitle">영업시간 · 휴무 안내</h2>
+      <p class="section-desc">방문 전 네이버 예약으로 편한 시간을 선택해 주세요.</p>
+    </div>
+
+    <div class="hours-card reveal">
+      <div class="hours-row">
+        <span class="hours-ico" aria-hidden="true"><svg class="icon"><use href="#i-clock"></use></svg></span>
+        <div class="hours-main">
+          <span class="hours-label">EVERY DAY</span>
+          <span class="hours-value">매일 12:00 – 20:00</span>
+        </div>
+        <span class="hours-badge">공휴일 정상운영</span>
+      </div>
+      <div class="hours-row">
+        <span class="hours-ico" aria-hidden="true"><svg class="icon"><use href="#i-cal"></use></svg></span>
+        <div class="hours-main">
+          <span class="hours-label">RESERVATION</span>
+          <span class="hours-value" id="hoursValueNote">연중무휴 · 예약제 운영</span>
+        </div>
+        <span class="hours-badge">1:1 예약제</span>
+      </div>
+    </div>
+
+    <div class="cal-card reveal">
+      <div class="cal-head">
+        <div class="cal-month"><span id="calMonth">2026. 12</span><span>December</span></div>
+      </div>
+      <div class="cal-weekdays" aria-hidden="true">
+        <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+      </div>
+      <div class="cal-grid" id="calGrid" role="grid" aria-label="2026년 12월 달력"></div>
+      <div class="cal-foot"><span class="dot" aria-hidden="true"></span><span id="calNote">연중무휴 · 예약제 운영</span></div>
+      <div class="cal-legend">
+        <span class="legend-item" id="legendToday"><span class="legend-dot" aria-hidden="true"></span>오늘</span>
+        <span class="legend-item" id="legendClosed" hidden><span class="legend-dot closed" aria-hidden="true"></span>휴무</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Location ============ -->
+  <section class="section" id="location" aria-labelledby="locTitle">
+    <div class="section-head reveal">
+      <span class="eyebrow">Location</span>
+      <h2 class="section-title" id="locTitle">오시는 길</h2>
+      <p class="section-desc">제주일고에서 도보 약 5분, 건물 지하 1층에 있어요.</p>
+    </div>
+
+    <div class="addr-card reveal">
+      <div class="addr-top">
+        <span class="addr-pin" aria-hidden="true"><svg class="icon"><use href="#i-pin"></use></svg></span>
+        <div>
+          <span class="addr-label">ADDRESS</span>
+          <address class="addr-text">제주특별자치도 제주시 진군2길 1-2 지하1층<small>샤인빌 B1</small></address>
+        </div>
+      </div>
+      <button class="copy-btn" type="button" id="copyAddress" aria-label="주소 복사하기">
+        <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg><span>주소 복사하기</span>
+      </button>
+    </div>
+
+    <ul class="info-list reveal">
+      <li class="info-item">
+        <span class="info-ico" aria-hidden="true"><svg class="icon"><use href="#i-map"></use></svg></span>
+        <div class="info-text"><strong>길안내</strong>제주일고에서 도보 약 5분</div>
+      </li>
+      <li class="info-item">
+        <span class="info-ico" aria-hidden="true"><svg class="icon"><use href="#i-park"></use></svg></span>
+        <div class="info-text"><strong>주차</strong>건물 1층 주차장 옆쪽 및 정문 무료 주차 가능</div>
+      </li>
+      <li class="info-item">
+        <span class="info-ico" aria-hidden="true"><svg class="icon"><use href="#i-chat"></use></svg></span>
+        <div class="info-text"><strong>출입 안내</strong>입구 비밀번호는 당일 카카오톡으로 안내드려요</div>
+      </li>
+      <li>
+        <a class="info-item info-item-link" href="tel:0507-1430-1646">
+          <span class="info-ico" aria-hidden="true"><svg class="icon"><use href="#i-phone"></use></svg></span>
+          <div class="info-text"><strong>전화</strong><span class="tel-num">0507-1430-1646</span></div>
+          <span class="info-go">전화 걸기<svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="map-buttons reveal">
+      <a class="map-btn" href="https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EB%B8%8C%EB%A6%AC%EC%97%90" target="_blank" rel="noopener noreferrer">
+        <span class="map-badge naver" aria-hidden="true">N</span>네이버지도
+      </a>
+      <a class="map-btn" href="https://map.kakao.com/link/search/%EC%A0%9C%EC%A3%BC%20%EB%B8%8C%EB%A6%AC%EC%97%90" target="_blank" rel="noopener noreferrer">
+        <span class="map-badge kakao" aria-hidden="true"><svg class="icon"><use href="#i-map"></use></svg></span>카카오맵
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ Footer ============ -->
+  <footer class="footer">
+    <div class="footer-orn" aria-hidden="true"><svg class="icon solid"><use href="#i-spark"></use></svg></div>
+    <div class="footer-logo">Briller</div>
+    <div class="footer-kr">제주 브리에</div>
+    <nav class="footer-links" aria-label="바로가기">
+      <a href="https://m.place.naver.com/place/1713395517/home" target="_blank" rel="noopener noreferrer">네이버 예약</a>
+      <a href="http://pf.kakao.com/_iWExeb" target="_blank" rel="noopener noreferrer">카카오톡 채널</a>
+      <a href="https://www.instagram.com/briller_eyebrows" target="_blank" rel="noopener noreferrer">인스타그램</a>
+    </nav>
+    <div class="footer-info">
+      제주특별자치도 제주시 진군2길 1-2 지하1층 (샤인빌 B1)<br>
+      <b>0507-1430-1646</b> · 매일 12:00 – 20:00 · 연중무휴<br>
+      Instagram <b>@briller_eyebrows</b>
+    </div>
+    <div class="footer-copy">© 제주 브리에 BRILLER</div>
+  </footer>
+</div>
+
+<!-- ============ Floating event pill ============ -->
+<button class="event-pill" id="eventPill" type="button" aria-label="이번 달 이벤트 다시 보기" hidden>
+  <svg class="icon" aria-hidden="true"><use href="#i-gift"></use></svg><span>이벤트</span>
+</button>
+
+<!-- ============ Sticky bottom bar ============ -->
+<div class="sticky-bar" role="navigation" aria-label="예약 및 문의 바로가기">
+  <a class="bar-btn bar-kakao" href="http://pf.kakao.com/_iWExeb" target="_blank" rel="noopener noreferrer">
+    <svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg>카카오톡 문의
+  </a>
+  <a class="bar-btn bar-primary" href="https://m.place.naver.com/place/1713395517/home" target="_blank" rel="noopener noreferrer">
+    <svg class="icon" aria-hidden="true"><use href="#i-cal"></use></svg>네이버 예약
+  </a>
+</div>
+
+<!-- ============ Event bottom sheet ============ -->
+<div class="sheet-overlay" id="eventOverlay" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="eventTitle" aria-describedby="eventDesc">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="sheet-close" type="button" data-close aria-label="이벤트 팝업 닫기">
+      <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+    </button>
+    <div class="sheet-visual" aria-hidden="true">
+      <svg class="sheet-moon"><use href="#i-moon"></use></svg>
+      <svg class="sheet-spark s1"><use href="#i-spark"></use></svg>
+      <svg class="sheet-spark s2"><use href="#i-spark"></use></svg>
+    </div>
+    <span class="eyebrow sheet-eyebrow" id="eventBadge">December Event</span>
+    <h2 class="sheet-title" id="eventTitle"></h2>
+    <p class="sheet-desc" id="eventDesc"></p>
+    <ul class="event-perks" id="eventPerks"></ul>
+    <div class="sheet-actions">
+      <a class="btn btn-primary btn-lg" id="eventPrimary" href="#" target="_blank" rel="noopener noreferrer">
+        <svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg><span>카카오톡으로 문의하기</span>
+      </a>
+      <a class="btn btn-outline btn-lg" id="eventSecondary" href="#" target="_blank" rel="noopener noreferrer">
+        <svg class="icon" aria-hidden="true"><use href="#i-cal"></use></svg><span>네이버 예약하기</span>
+      </a>
+    </div>
+    <div class="sheet-foot">
+      <button class="sheet-textbtn" type="button" id="eventHideToday">오늘 하루 보지 않기</button>
+      <button class="sheet-textbtn sheet-later" type="button" data-close>닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Toast ============ -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     1) 사이트 설정 — 내용을 바꾸려면 이 블록만 수정하세요.
+     ========================================================= */
+  var LINKS = {
+    naverReserve: 'https://m.place.naver.com/place/1713395517/home',
+    naverReview: 'https://m.place.naver.com/place/1713395517/review/visitor',
+    kakao: 'http://pf.kakao.com/_iWExeb',
+    instagram: 'https://www.instagram.com/briller_eyebrows',
+    naverMap: 'https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EB%B8%8C%EB%A6%AC%EC%97%90',
+    kakaoMap: 'https://map.kakao.com/link/search/%EC%A0%9C%EC%A3%BC%20%EB%B8%8C%EB%A6%AC%EC%97%90',
+    phone: '0507-1430-1646',
+    address: '제주특별자치도 제주시 진군2길 1-2 지하1층 (샤인빌 B1)'
+  };
+
+  var SITE_CONFIG = {
+    /* ── 이번 달 이벤트 팝업 ──
+       · 문구를 바꾸면 event.id 도 새 값으로 바꿔 주세요.
+         (id가 바뀌면 ‘오늘 하루 보지 않기’가 자동으로 초기화됩니다.)
+       · perks 각 항목: prefix(보통 글씨) + strong(강조할 핵심 문구)
+       · enabled: false 로 바꾸면 팝업과 ‘이벤트’ 버튼이 모두 숨겨집니다. */
+    event: {
+      enabled: true,
+      id: '2026-12-event-v2',
+      badge: 'December Event',
+      title: '연말을 준비하는\n나만의 아름다움',
+      description: '특별한 연말을 앞두고 브리에가 준비한 12월 이벤트를 만나보세요.',
+      perks: [
+        { prefix: '네이버 리뷰 작성 시 ', strong: '할인가로 시술 진행' },
+        { prefix: '속눈썹펌 시술 시 ', strong: '5,000원 상당 영양 추가 서비스' }
+      ],
+      primary:   { label: '카카오톡으로 문의하기', href: LINKS.kakao,        icon: 'i-chat' },
+      secondary: { label: '네이버 예약하기',       href: LINKS.naverReserve, icon: 'i-cal'  }
+    },
+
+    /* ── 2026년 12월 달력 ──
+       · 휴무일이 생기면 closedDays에 '2026-12-25' 형식으로 추가하세요. (예: ['2026-12-25'])
+       · note 문구는 달력 아래 안내 문구입니다. */
+    calendar: {
+      year: 2026,
+      month: 12,
+      closedDays: [],
+      note: '연중무휴 · 예약제 운영'
+    },
+
+    address: '제주특별자치도 제주시 진군2길 1-2 지하1층 (샤인빌 B1)'
+  };
+
+  /* =========================================================
+     2) 공통 유틸
+     ========================================================= */
+  function $(id) { return document.getElementById(id); }
+  function storeGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function storeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function dateKey(d) {
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('is-show'); }, 2200);
+  }
+
+  /* =========================================================
+     3) 이벤트 팝업 (첫 로드 · 오늘 하루 보지 않기 · 이벤트 pill)
+     ========================================================= */
+  function initEvent() {
+    var overlay = $('eventOverlay');
+    var pill = $('eventPill');
+    var cfg = SITE_CONFIG.event;
+    if (!overlay || !pill) return;
+    if (!cfg || !cfg.enabled) { pill.hidden = true; return; }
+
+    var hideKey = 'briller.event.hide.' + cfg.id;
+
+    // 팝업 내용 채우기 (설정값 기반)
+    $('eventBadge').textContent = cfg.badge || 'Event';
+    $('eventTitle').textContent = cfg.title || '';
+    $('eventDesc').textContent = cfg.description || '';
+
+    var perksEl = $('eventPerks');
+    perksEl.innerHTML = '';
+    (cfg.perks || []).forEach(function (p, i) {
+      var li = document.createElement('li');
+      li.className = 'event-perk';
+      var num = document.createElement('span');
+      num.className = 'perk-num';
+      num.setAttribute('aria-hidden', 'true');
+      num.textContent = String(i + 1).padStart(2, '0');
+      var txt = document.createElement('span');
+      txt.className = 'perk-text';
+      if (p.prefix) txt.appendChild(document.createTextNode(p.prefix));
+      var strong = document.createElement('strong');
+      strong.textContent = p.strong || '';
+      txt.appendChild(strong);
+      li.appendChild(num);
+      li.appendChild(txt);
+      perksEl.appendChild(li);
+    });
+
+    function fillBtn(el, c) {
+      if (!el || !c) return;
+      el.href = c.href || '#';
+      var span = el.querySelector('span');
+      if (span) span.textContent = c.label || '';
+      var use = el.querySelector('use');
+      if (use && c.icon) use.setAttribute('href', '#' + c.icon);
+    }
+    fillBtn($('eventPrimary'), cfg.primary);
+    fillBtn($('eventSecondary'), cfg.secondary);
+
+    var lastFocus = null;
+
+    function openSheet() {
+      if (!overlay.hidden) return;
+      lastFocus = document.activeElement;
+      overlay.hidden = false;
+      document.body.classList.add('sheet-open', 'no-scroll');
+      setTimeout(function () {
+        var closeBtn = overlay.querySelector('.sheet-close');
+        if (closeBtn) { try { closeBtn.focus({ preventScroll: true }); } catch (e) {} }
+      }, 60);
+    }
+
+    function closeSheet() {
+      if (overlay.hidden) return;
+      overlay.hidden = true;
+      document.body.classList.remove('sheet-open', 'no-scroll');
+      pill.hidden = false; // 닫은 뒤에는 플로팅 ‘이벤트’ pill로 다시 열 수 있어요
+      if (lastFocus && typeof lastFocus.focus === 'function') {
+        try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+      }
+    }
+
+    overlay.addEventListener('click', function (e) {
+      var target = e.target;
+      if (target && target.closest && target.closest('[data-close]')) closeSheet();
+    });
+
+    $('eventHideToday').addEventListener('click', function () {
+      storeSet(hideKey, dateKey(new Date()));
+      closeSheet();
+    });
+
+    pill.addEventListener('click', openSheet);
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !overlay.hidden) closeSheet();
+    });
+
+    // 오늘 하루 보지 않기 기록 확인
+    var hiddenToday = storeGet(hideKey) === dateKey(new Date());
+    if (hiddenToday) {
+      pill.hidden = false;
+    } else {
+      pill.hidden = true; // 첫 방문: 잠시 후 자동으로 팝업이 열립니다
+      setTimeout(function () {
+        if (overlay.hidden) openSheet();
+      }, 750);
+    }
+  }
+
+  /* =========================================================
+     4) 2026년 12월 미니 캘린더
+     ========================================================= */
+  function initCalendar() {
+    var grid = $('calGrid');
+    if (!grid) return;
+    var cfg = SITE_CONFIG.calendar || {};
+    var year = Number(cfg.year) || 2026;
+    var month = Number(cfg.month) || 12;
+    var closedList = (cfg.closedDays || []).map(String);
+    var mm = String(month).padStart(2, '0');
+
+    var firstDow = new Date(year, month - 1, 1).getDay(); // 0 = 일요일
+    var daysInMonth = new Date(year, month, 0).getDate();
+    var now = new Date();
+    var isCurrent = now.getFullYear() === year && (now.getMonth() + 1) === month;
+    var todayD = now.getDate();
+
+    var frag = document.createDocumentFragment();
+
+    for (var i = 0; i < firstDow; i++) {
+      var empty = document.createElement('div');
+      empty.className = 'cal-cell is-empty';
+      empty.setAttribute('aria-hidden', 'true');
+      frag.appendChild(empty);
+    }
+
+    for (var d = 1; d <= daysInMonth; d++) {
+      var iso = year + '-' + mm + '-' + String(d).padStart(2, '0');
+      var dow = new Date(year, month - 1, d).getDay();
+      var isClosed = closedList.indexOf(iso) !== -1 || closedList.indexOf(String(d)) !== -1;
+      var isToday = isCurrent && d === todayD;
+
+      var cell = document.createElement('div');
+      cell.className = 'cal-cell'
+        + (dow === 0 ? ' is-sun' : '')
+        + (dow === 6 ? ' is-sat' : '')
+        + (isToday ? ' is-today' : '')
+        + (isClosed ? ' is-closed' : '');
+      cell.setAttribute('role', 'gridcell');
+      cell.setAttribute('aria-label', month + '월 ' + d + '일' + (isToday ? ' 오늘' : '') + (isClosed ? ' 휴무' : ''));
+
+      var dot = document.createElement('span');
+      dot.className = 'd';
+      dot.textContent = String(d);
+      cell.appendChild(dot);
+      frag.appendChild(cell);
+    }
+
+    grid.innerHTML = '';
+    grid.appendChild(frag);
+
+    var monthEl = $('calMonth');
+    if (monthEl) monthEl.textContent = year + '. ' + mm;
+    grid.setAttribute('aria-label', year + '년 ' + month + '월 달력');
+
+    var note = cfg.note || '연중무휴 · 예약제 운영';
+    var noteEl = $('calNote');
+    if (noteEl) noteEl.textContent = note;
+    var hoursNoteEl = $('hoursValueNote');
+    if (hoursNoteEl) hoursNoteEl.textContent = note;
+
+    var legendToday = $('legendToday');
+    if (legendToday) legendToday.hidden = !isCurrent;
+    var legendClosed = $('legendClosed');
+    if (legendClosed) legendClosed.hidden = closedList.length === 0;
+  }
+
+  /* =========================================================
+     5) 가격표 카테고리 필터
+     ========================================================= */
+  function initPriceFilter() {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('.price-tab'));
+    var items = Array.prototype.slice.call(document.querySelectorAll('#priceList .price-item'));
+    if (!tabs.length || !items.length) return;
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var filter = tab.getAttribute('data-filter');
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        items.forEach(function (item) {
+          var cats = (item.getAttribute('data-cat') || '').split(/\s+/);
+          var show = filter === 'all' || cats.indexOf(filter) !== -1;
+          item.hidden = !show;
+        });
+      });
+    });
+  }
+
+  /* =========================================================
+     6) 리뷰 가로 스크롤 · 인디케이터
+     ========================================================= */
+  function initReviews() {
+    var scroller = $('reviewScroller');
+    var dotsWrap = $('reviewDots');
+    if (!scroller || !dotsWrap) return;
+    var cards = Array.prototype.slice.call(scroller.querySelectorAll('.review-card'));
+    if (!cards.length) return;
+
+    var dots = cards.map(function (card, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'review-dot' + (i === 0 ? ' is-active' : '');
+      b.setAttribute('aria-label', (i + 1) + '번째 리뷰 보기');
+      b.addEventListener('click', function () {
+        var left = scroller.scrollLeft + card.getBoundingClientRect().left - scroller.getBoundingClientRect().left;
+        scroller.scrollTo({ left: left, behavior: 'smooth' });
+      });
+      dotsWrap.appendChild(b);
+      return b;
+    });
+
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var sLeft = scroller.getBoundingClientRect().left;
+      var best = Infinity, active = 0;
+      cards.forEach(function (c, i) {
+        var off = Math.abs(c.getBoundingClientRect().left - sLeft);
+        if (off < best) { best = off; active = i; }
+      });
+      dots.forEach(function (d, i) { d.classList.toggle('is-active', i === active); });
+    }
+    scroller.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+  }
+
+  /* =========================================================
+     7) 주소 복사
+     ========================================================= */
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function initCopyAddress() {
+    var btn = $('copyAddress');
+    if (!btn) return;
+    var addr = SITE_CONFIG.address || LINKS.address;
+    var labelEl = btn.querySelector('span');
+    var timer = null;
+
+    btn.addEventListener('click', function () {
+      var done = function (ok) {
+        btn.classList.add('is-copied');
+        if (labelEl) labelEl.textContent = ok ? '주소가 복사되었어요' : '주소를 길게 눌러 복사해 주세요';
+        showToast(ok ? '주소가 복사되었어요' : addr);
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          btn.classList.remove('is-copied');
+          if (labelEl) labelEl.textContent = '주소 복사하기';
+        }, 2200);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(addr).then(
+          function () { done(true); },
+          function () { done(legacyCopy(addr)); }
+        );
+      } else {
+        done(legacyCopy(addr));
+      }
+    });
+  }
+
+  /* =========================================================
+     8) 스크롤 등장 효과 · 상단바 상태
+     ========================================================= */
+  function initReveal() {
+    var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+    if (!els.length) return;
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  function initTopbar() {
+    var bar = $('topbar');
+    if (!bar) return;
+    var onScroll = function () {
+      bar.classList.toggle('is-scrolled', window.scrollY > 8);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* =========================================================
+     9) 실행
+     ========================================================= */
+  function run(fn) {
+    try { fn(); } catch (e) {
+      if (window.console && console.error) console.error('[Briller]', fn.name, e);
+    }
+  }
+
+  run(initEvent);
+  run(initCalendar);
+  run(initPriceFilter);
+  run(initReviews);
+  run(initCopyAddress);
+  run(initReveal);
+  run(initTopbar);
+
+})();
+</script>
+</body>
+</html>
