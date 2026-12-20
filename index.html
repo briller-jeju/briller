@@ -268,6 +268,90 @@ button{font-family:inherit}
 }
 .section-desc{margin:8px 0 0;font-size:13.2px;line-height:1.72;color:var(--muted)}
 
+/* ---------- Gallery ---------- */
+.gallery-grid{column-count:2;column-gap:10px}
+.gallery-item{
+  position:relative;display:block;width:100%;margin:0 0 10px;padding:0;border:0;
+  break-inside:avoid;-webkit-column-break-inside:avoid;
+  border-radius:18px;overflow:hidden;background:var(--beige);
+  box-shadow:var(--shadow-sm);cursor:zoom-in;text-align:left;
+  -webkit-tap-highlight-color:transparent;
+}
+.gallery-item img{display:block;width:100%;height:auto;transition:transform .7s cubic-bezier(.22,.8,.3,1)}
+.gallery-item::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 0 0 1px rgba(255,253,249,.34);
+}
+@media (hover:hover){
+  .gallery-item:hover img{transform:scale(1.045)}
+}
+.gallery-item:active img{transform:scale(1.02)}
+.gallery-item:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.gallery-label{
+  position:absolute;left:8px;bottom:8px;z-index:1;pointer-events:none;
+  display:flex;flex-direction:column;align-items:flex-start;gap:1px;
+  max-width:calc(100% - 16px);padding:5px 10px 6px;border-radius:12px;
+  background:rgba(250,247,242,.88);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,253,249,.7);
+  box-shadow:0 6px 16px rgba(47,38,34,.10);
+}
+.gallery-label.is-right{left:auto;right:8px}
+.gallery-label-ko{font-family:"Noto Serif KR",serif;font-size:11.5px;font-weight:600;line-height:1.35;letter-spacing:-.02em;color:var(--rose-deep);white-space:nowrap}
+.gallery-label-en{font-family:"Cormorant Garamond",serif;font-size:9px;font-weight:600;line-height:1.1;letter-spacing:.16em;text-transform:uppercase;color:var(--rose)}
+.gallery-zoom{
+  position:absolute;right:8px;top:8px;z-index:1;width:26px;height:26px;border-radius:50%;
+  display:grid;place-items:center;pointer-events:none;
+  background:rgba(250,247,242,.78);color:var(--rose-deep);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.gallery-zoom .icon{width:13px;height:13px;stroke-width:1.8}
+.gallery-more{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  margin-top:4px;padding:13px 16px;border-radius:99px;
+  background:var(--white);border:1px solid var(--line-strong);
+  box-shadow:var(--shadow-sm);text-decoration:none;
+  font-size:12.6px;font-weight:600;letter-spacing:-.01em;color:var(--rose-deep);
+  -webkit-tap-highlight-color:transparent;
+}
+.gallery-more .icon{width:15px;height:15px}
+.gallery-more:active{background:var(--cream)}
+
+/* ---------- Gallery lightbox ---------- */
+.lightbox{
+  position:fixed;inset:0;z-index:110;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:16px;padding:20px 18px calc(22px + env(safe-area-inset-bottom));
+  background:rgba(38,30,27,.88);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  animation:fadeIn .22s ease both;
+}
+.lightbox-close{
+  position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;
+  background:rgba(250,247,242,.12);border:1px solid rgba(250,247,242,.24);color:#FAF7F2;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  -webkit-tap-highlight-color:transparent;
+}
+.lightbox-close .icon{width:16px;height:16px}
+.lightbox-figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:100%}
+.lightbox-frame{
+  border-radius:20px;overflow:hidden;background:var(--beige);
+  box-shadow:0 24px 70px rgba(0,0,0,.45);
+}
+.lightbox-frame img{display:block;width:auto;height:auto;max-width:min(84vw,400px);max-height:70vh;max-height:70dvh;object-fit:contain}
+.lightbox-cap{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.lightbox-cap b{font-family:"Noto Serif KR",serif;font-size:15.5px;font-weight:600;letter-spacing:-.02em;color:#FAF7F2;line-height:1.4}
+.lightbox-cap small{font-family:"Cormorant Garamond",serif;font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:rgba(250,247,242,.6)}
+.lightbox-nav{display:flex;align-items:center;gap:16px}
+.lightbox-btn{
+  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  background:rgba(250,247,242,.10);border:1px solid rgba(250,247,242,.22);color:#FAF7F2;
+  -webkit-tap-highlight-color:transparent;transition:background .2s ease;
+}
+.lightbox-btn .icon{width:17px;height:17px}
+.lightbox-prev .icon{transform:rotate(180deg)}
+.lightbox-count{font-family:"Cormorant Garamond",serif;font-size:13px;font-weight:500;letter-spacing:.2em;color:rgba(250,247,242,.66);min-width:52px;text-align:center}
+
 /* ---------- Treatments ---------- */
 .tx-list{display:flex;flex-direction:column;gap:12px}
 .tx-card{
@@ -729,6 +813,7 @@ button{font-family:inherit}
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5M11 8.5v5M8.5 11h5"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-park" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 17V7.5h3.2a3 3 0 0 1 0 6H9.5"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3.1"/><path d="M8.4 2.8 7 5.2M12 1.8V5M15.6 2.8 17 5.2"/></symbol>
@@ -823,6 +908,57 @@ button{font-family:inherit}
         <li><span class="cred-ico" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>재방문 및 소개 예약률 99%</li>
       </ul>
     </article>
+  </section>
+
+  <!-- ============ Gallery ============ -->
+  <section class="section" id="gallery" aria-labelledby="galleryTitle">
+    <div class="section-head reveal">
+      <span class="eyebrow">Gallery</span>
+      <h2 class="section-title" id="galleryTitle">시술 한 장면</h2>
+      <p class="section-desc">브리에에서 진행한 시술 기록을<br>인스타그램 <strong>@briller_eyebrows</strong>에서 모았어요.</p>
+    </div>
+
+    <div class="gallery-grid reveal">
+      <button class="gallery-item" type="button" aria-label="속눈썹펌 시술 사진 크게 보기">
+        <img src="assets/gallery/g-1.jpg" width="800" height="1067" loading="lazy" decoding="async" alt="자연스러운 컬을 살린 속눈썹펌 시술 결과와 눈가 클로즈업">
+        <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span>
+        <span class="gallery-label"><span class="gallery-label-ko">속눈썹펌</span><span class="gallery-label-en">Lash Perm</span></span>
+      </button>
+
+      <button class="gallery-item" type="button" aria-label="브로우 리프트 시술 사진 크게 보기">
+        <img src="assets/gallery/g-2.jpg" width="336" height="616" loading="lazy" decoding="async" alt="눈썹 결을 살려 정돈한 브로우 리프트 시술 결과 측면 사진">
+        <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span>
+        <span class="gallery-label is-right"><span class="gallery-label-ko">브로우 리프트</span><span class="gallery-label-en">Brow Lift</span></span>
+      </button>
+
+      <button class="gallery-item" type="button" aria-label="자연결 눈썹 디자인 사진 크게 보기">
+        <img src="assets/gallery/g-3.jpg" width="360" height="640" loading="lazy" decoding="async" alt="눈썹 결을 살린 자연스러운 눈썹 디자인 사진">
+        <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span>
+        <span class="gallery-label"><span class="gallery-label-ko">자연결 눈썹</span><span class="gallery-label-en">Natural Brow</span></span>
+      </button>
+
+      <button class="gallery-item" type="button" aria-label="입술 반영구 시술 사진 크게 보기">
+        <img src="assets/gallery/g-4.jpg" width="360" height="640" loading="lazy" decoding="async" alt="생기 있는 핑크빛으로 톤을 맞춘 입술 반영구 시술 결과">
+        <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span>
+        <span class="gallery-label"><span class="gallery-label-ko">입술 반영구</span><span class="gallery-label-en">Lip Tattoo</span></span>
+      </button>
+
+      <button class="gallery-item" type="button" aria-label="래쉬 리프트 시술 사진 크게 보기">
+        <img src="assets/gallery/g-5.jpg" width="360" height="640" loading="lazy" decoding="async" alt="래쉬 리프트 후 또렷하게 올라간 속눈썹 클로즈업">
+        <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span>
+        <span class="gallery-label"><span class="gallery-label-ko">래쉬 리프트</span><span class="gallery-label-en">Lash Lift</span></span>
+      </button>
+
+      <button class="gallery-item" type="button" aria-label="래쉬 리프트 시술 사진 크게 보기">
+        <img src="assets/gallery/g-6.jpg" width="800" height="1067" loading="lazy" decoding="async" alt="자연스러운 컬의 래쉬 리프트 시술 결과 인물 사진">
+        <span class="gallery-zoom" aria-hidden="true"><svg class="icon"><use href="#i-zoom"></use></svg></span>
+        <span class="gallery-label"><span class="gallery-label-ko">래쉬 리프트</span><span class="gallery-label-en">Lash Lift</span></span>
+      </button>
+    </div>
+
+    <a class="gallery-more reveal" href="https://www.instagram.com/briller_eyebrows" target="_blank" rel="noopener noreferrer">
+      <svg class="icon" aria-hidden="true"><use href="#i-insta"></use></svg>인스타그램에서 더 보기
+    </a>
   </section>
 
   <!-- ============ Signature treatments ============ -->
@@ -1245,6 +1381,29 @@ button{font-family:inherit}
 <!-- ============ Toast ============ -->
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- ============ Gallery lightbox ============ -->
+<div class="lightbox" id="galleryLightbox" role="dialog" aria-modal="true" aria-label="시술 사진 크게 보기" hidden>
+  <button class="lightbox-close" type="button" id="lightboxClose" aria-label="닫기">
+    <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+  </button>
+  <figure class="lightbox-figure">
+    <div class="lightbox-frame"><img id="lightboxImg" src="" alt=""></div>
+    <figcaption class="lightbox-cap">
+      <b id="lightboxLabel"></b>
+      <small id="lightboxLabelEn"></small>
+    </figcaption>
+  </figure>
+  <div class="lightbox-nav">
+    <button class="lightbox-btn lightbox-prev" type="button" id="lightboxPrev" aria-label="이전 사진">
+      <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+    </button>
+    <span class="lightbox-count" id="lightboxCount">1 / 6</span>
+    <button class="lightbox-btn lightbox-next" type="button" id="lightboxNext" aria-label="다음 사진">
+      <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+    </button>
+  </div>
+</div>
+
 <script>
 (function () {
   'use strict';
@@ -1631,6 +1790,72 @@ button{font-family:inherit}
   }
 
   /* =========================================================
+     8-2) 갤러리 — 시술 사진 크게 보기 (라이트박스)
+     ========================================================= */
+  function initGallery() {
+    var items = Array.prototype.slice.call(document.querySelectorAll('.gallery-item'));
+    var box = $('galleryLightbox');
+    if (!items.length || !box) return;
+    var img = $('lightboxImg');
+    var ko = $('lightboxLabel');
+    var en = $('lightboxLabelEn');
+    var count = $('lightboxCount');
+    var prev = $('lightboxPrev');
+    var next = $('lightboxNext');
+    var close = $('lightboxClose');
+    if (!img || !prev || !next || !close) return;
+    var idx = 0;
+    var lastFocus = null;
+
+    function render() {
+      var it = items[idx];
+      var src = it.querySelector('img');
+      if (!src) return;
+      img.src = src.getAttribute('src') || '';
+      img.alt = src.getAttribute('alt') || '';
+      var label = it.querySelector('.gallery-label-ko');
+      var labelEn = it.querySelector('.gallery-label-en');
+      if (ko) ko.textContent = label ? label.textContent : '';
+      if (en) en.textContent = labelEn ? labelEn.textContent : '';
+      if (count) count.textContent = (idx + 1) + ' / ' + items.length;
+    }
+
+    function open(i) {
+      idx = (i + items.length) % items.length;
+      lastFocus = document.activeElement;
+      render();
+      box.hidden = false;
+      document.body.classList.add('no-scroll');
+      close.focus();
+    }
+
+    function shut() {
+      box.hidden = true;
+      document.body.classList.remove('no-scroll');
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    function step(d) {
+      idx = (idx + d + items.length) % items.length;
+      render();
+    }
+
+    items.forEach(function (it, i) {
+      it.addEventListener('click', function () { open(i); });
+    });
+    close.addEventListener('click', shut);
+    prev.addEventListener('click', function () { step(-1); });
+    next.addEventListener('click', function () { step(1); });
+    box.addEventListener('click', function (e) { if (e.target === box) shut(); });
+    document.addEventListener('keydown', function (e) {
+      if (box.hidden) return;
+      if (e.key === 'Escape') shut();
+      else if (e.key === 'ArrowLeft') step(-1);
+      else if (e.key === 'ArrowRight') step(1);
+    });
+  }
+
+  /* =========================================================
      9) GA4 CTA 클릭 이벤트 (페이지 동작에는 영향 없음)
      ========================================================= */
   function initTracking() {
@@ -1670,6 +1895,7 @@ button{font-family:inherit}
   run(initPriceFilter);
   run(initReviews);
   run(initCopyAddress);
+  run(initGallery);
   run(initReveal);
   run(initTopbar);
   run(initTracking);
